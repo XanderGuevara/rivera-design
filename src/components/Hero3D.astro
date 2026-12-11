@@ -1,0 +1,233 @@
+<section class="hero-stage" id="parallax-scene" aria-labelledby="hero-title">
+  <!-- Layer 1: Architectural blueprints photography -->
+  <aside class="layer layer-photo" data-depth="0.12" aria-hidden="true">
+    <img src="/images/hero-planos.jpeg" alt="" />
+  </aside>
+
+  <!-- Layer 2: Blueprint technical grid -->
+  <aside class="layer layer-grid" data-depth="0.22" aria-hidden="true"></aside>
+
+  <!-- Layer 3: Main content -->
+  <article class="hero-content layer" data-depth="0.5">
+    <p class="badge">Juan Manuel Rivera · Architectural Designer</p>
+    <h1 id="hero-title">
+      Precision plans &amp; <mark>permit services</mark> built for approval
+    </h1>
+    <p class="lead">
+      Residential, commercial, civil, and MEP drafting. We turn your vision into
+      code-compliant construction drawings ready for city permitting.
+    </p>
+
+    <menu class="hero-actions">
+      <li><a href="#contact" class="btn btn-celeste">Request Plans</a></li>
+      <li><a href="#services" class="btn btn-outline">View Services</a></li>
+    </menu>
+
+    <dl class="hero-metrics">
+      <dt>Residential</dt>
+      <dd>New construction, remodels &amp; additions</dd>
+      <dt>Commercial</dt>
+      <dd>Offices, warehouses &amp; restaurants</dd>
+      <dt>Engineering</dt>
+      <dd>Mitigation, profile, civil &amp; MEP plans</dd>
+    </dl>
+  </article>
+
+  <!-- Layer 4: 3D Glass card with high-contrast logo -->
+  <figure class="hero-card layer" data-depth="0.8">
+    <img src="/images/logo-rivera.png" alt="Rivera Design Plans and Permit Services" />
+  </figure>
+</section>
+
+<style>
+  .hero-stage {
+    position: relative;
+    min-height: calc(100vh - 76px);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem 6vw;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    background-color: var(--negro);
+  }
+
+  .layer {
+    will-change: transform;
+    transition: transform 0.12s ease-out;
+  }
+
+  .layer-photo {
+    position: absolute;
+    inset: -8%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .layer-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.42;
+    filter: contrast(1.1) saturate(1.1);
+  }
+
+  .layer-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(7, 11, 20, 0.72) 0%,
+      rgba(10, 31, 92, 0.45) 100%
+    );
+  }
+
+  .layer-grid {
+    position: absolute;
+    inset: -10%;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .badge {
+    width: fit-content;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--celeste);
+    background: rgba(10, 31, 92, 0.75);
+    color: var(--celeste);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.3rem, 4.6vw, 4rem);
+    line-height: 1.08;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-content mark {
+    background: none;
+    color: var(--celeste);
+  }
+
+  .lead {
+    color: var(--texto-suave);
+    max-width: 56ch;
+    font-size: 1.12rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+  }
+
+  /* Bloque 1: Escritorio (3 columnas alineadas correctamente) */
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 0.35rem 1.5rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  .hero-metrics dt {
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  .hero-metrics dd {
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+  }
+
+  .hero-card {
+    position: relative;
+    z-index: 3;
+    padding: 2.6rem;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(56, 189, 248, 0.07) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-top-color: rgba(255, 255, 255, 0.45);
+    border-left-color: rgba(255, 255, 255, 0.35);
+    box-shadow:
+      0 25px 50px rgba(0, 0, 0, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35),
+      inset 0 -1px 12px rgba(56, 189, 248, 0.12);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .hero-card:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow:
+      0 30px 65px rgba(56, 189, 248, 0.22),
+      inset 0 1px 2px rgba(255, 255, 255, 0.5),
+      inset 0 -1px 18px rgba(56, 189, 248, 0.2);
+  }
+
+  .hero-card img {
+    width: min(320px, 100%);
+    height: auto;
+    display: block;
+    filter: brightness(0) invert(1) drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
+  }
+
+  @media (max-width: 900px) {
+    .hero-stage {
+      grid-template-columns: 1fr;
+      padding: 3rem 6vw;
+    }
+
+    /* Bloque 2: Móvil (apilado en 1 columna) */
+    .hero-metrics {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-auto-flow: row;
+    }
+  }
+</style>

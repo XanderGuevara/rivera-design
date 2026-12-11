@@ -1,0 +1,137 @@
+---
+const steps = [
+  {
+    number: "01",
+    title: "Consultation & Scope",
+    detail:
+      "We review your property, zoning, dimensions, and specific municipal permitting requirements.",
+  },
+  {
+    number: "02",
+    title: "Design & Drafting",
+    detail:
+      "We prepare detailed architectural, civil, mitigation, profile, and MEP construction drawings.",
+  },
+  {
+    number: "03",
+    title: "Code Compliance Review",
+    detail:
+      "Every sheet is checked against local building and safety codes to minimize city review comments.",
+  },
+  {
+    number: "04",
+    title: "Permit-Ready Delivery",
+    detail:
+      "You receive a complete digital and print-ready plan set prepared for permit submission.",
+  },
+];
+---
+
+<section class="process-section" id="process" aria-labelledby="process-title">
+  <header class="section-heading">
+    <p class="eyebrow">Methodology</p>
+    <h2 id="process-title">From Concept to Approved Permit</h2>
+  </header>
+
+  <ol class="process-grid">
+    {
+      steps.map((step, index) => (
+        <li>
+          <article
+            class="step-card"
+            data-tilt
+            data-reveal
+            style={`--delay: ${index * 120}ms`}
+          >
+            <span class="step-number">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .process-section {
+    padding: 6rem 6vw;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08), transparent 55%),
+      var(--negro);
+    border-block: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .step-card {
+    height: 100%;
+    padding: 2rem 1.6rem;
+    border-radius: var(--radio);
+    background: var(--negro-suave);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.6s ease var(--delay, 0ms),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .step-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .step-card.is-visible:hover {
+    transition: transform 0.12s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    border-color: var(--verde);
+    box-shadow: 0 18px 40px rgba(16, 185, 129, 0.14);
+  }
+
+  .step-number {
+    width: fit-content;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--verde);
+    line-height: 1.2;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .step-card:hover .step-number {
+    background: var(--verde);
+    color: var(--negro);
+    transform: translateZ(20px);
+  }
+
+  .step-card h3 {
+    font-size: 1.2rem;
+    color: var(--blanco);
+  }
+
+  .step-card p {
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step-card {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

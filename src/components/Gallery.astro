@@ -1,0 +1,411 @@
+---
+const galleryItems = [
+  {
+    id: "01",
+    category: "residential",
+    label: "Residential · New Build",
+    title: "Two-Story Contemporary Home",
+    specs: "3,200 sq ft · Architectural + MEP",
+    image: "/images/hero-planos.jpeg",
+  },
+  {
+    id: "02",
+    category: "commercial",
+    label: "Commercial · Restaurant",
+    title: "Bistro & Commercial Kitchen",
+    specs: "2,450 sq ft · ADA + Hood Ventilation",
+    image: "/images/hero-planos.jpeg",
+  },
+  {
+    id: "03",
+    category: "civil",
+    label: "Civil · Mitigation",
+    title: "Site Grading & Drainage Plan",
+    specs: "1.8 Acres · Profile & Detention",
+    image: "/images/hero-planos.jpeg",
+  },
+  {
+    id: "04",
+    category: "commercial",
+    label: "Commercial · Warehouse",
+    title: "Logistics & Office Facility",
+    specs: "8,500 sq ft · Structural + Permit Set",
+    image: "/images/hero-planos.jpeg",
+  },
+  {
+    id: "05",
+    category: "residential",
+    label: "Residential · Addition",
+    title: "Master Suite & Patio Extension",
+    specs: "950 sq ft · Remodel & Code Review",
+    image: "/images/hero-planos.jpeg",
+  },
+  {
+    id: "06",
+    category: "civil",
+    label: "MEP · Engineering",
+    title: "Full Electrical & HVAC Layout",
+    specs: "Commercial Code · Permit Approved",
+    image: "/images/hero-planos.jpeg",
+  },
+];
+---
+
+<section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+  <header class="section-heading">
+    <p class="eyebrow">Blueprint Showcase</p>
+    <h2 id="gallery-title">Featured Plans &amp; Projects</h2>
+  </header>
+
+  <!-- Filtros semánticos sin divs -->
+  <menu class="gallery-filters" aria-label="Filter projects by category">
+    <li><button type="button" class="filter-btn is-active" data-filter="all">All</button></li>
+    <li><button type="button" class="filter-btn" data-filter="residential">Residential</button></li>
+    <li><button type="button" class="filter-btn" data-filter="commercial">Commercial</button></li>
+    <li><button type="button" class="filter-btn" data-filter="civil">Civil &amp; MEP</button></li>
+  </menu>
+
+  <!-- Cuadrícula futurista -->
+  <ul class="gallery-grid">
+    {
+      galleryItems.map((item) => (
+        <li class="gallery-item" data-category={item.category}>
+          <figure class="hud-card" data-tilt>
+            <img src={item.image} alt={item.title} loading="lazy" />
+            <figcaption class="hud-overlay">
+              <header class="hud-top">
+                <span class="hud-code">DWG-{item.id}</span>
+                <span class="hud-tag">{item.label}</span>
+              </header>
+              <section class="hud-bottom">
+                <h3>{item.title}</h3>
+                <p>{item.specs}</p>
+                <button
+                  type="button"
+                  class="hud-expand"
+                  data-open-modal
+                  data-title={item.title}
+                  data-label={item.label}
+                  data-specs={item.specs}
+                  data-image={item.image}
+                >
+                  Inspect Blueprint ↗
+                </button>
+              </section>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Visor Lightbox nativo con <dialog> (Cero divs) -->
+  <dialog class="blueprint-modal" id="gallery-modal" aria-labelledby="modal-title">
+    <article class="modal-frame">
+      <header class="modal-bar">
+        <span id="modal-label" class="hud-tag"></span>
+        <button type="button" class="modal-close" id="close-modal" aria-label="Close preview">✕</button>
+      </header>
+      <figure class="modal-body">
+        <img id="modal-image" src="" alt="" />
+        <figcaption>
+          <h3 id="modal-title"></h3>
+          <p id="modal-specs"></p>
+        </figcaption>
+      </figure>
+    </article>
+  </dialog>
+</section>
+
+<script>
+  // Filtrado de categorías
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const galleryItems = document.querySelectorAll<HTMLLIElement>(".gallery-item");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      const filter = btn.dataset.filter;
+      galleryItems.forEach((item) => {
+        const match = filter === "all" || item.dataset.category === filter;
+        item.hidden = !match;
+      });
+    });
+  });
+
+  // Visor Lightbox nativo
+  const modal = document.getElementById("gallery-modal") as HTMLDialogElement | null;
+  const closeBtn = document.getElementById("close-modal");
+  const modalImg = document.getElementById("modal-image") as HTMLImageElement | null;
+  const modalTitle = document.getElementById("modal-title");
+  const modalLabel = document.getElementById("modal-label");
+  const modalSpecs = document.getElementById("modal-specs");
+
+  document.querySelectorAll<HTMLButtonElement>("[data-open-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!modal || !modalImg || !modalTitle || !modalLabel || !modalSpecs) return;
+      modalImg.src = btn.dataset.image || "";
+      modalImg.alt = btn.dataset.title || "";
+      modalTitle.textContent = btn.dataset.title || "";
+      modalLabel.textContent = btn.dataset.label || "";
+      modalSpecs.textContent = btn.dataset.specs || "";
+      modal.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener("click", () => modal?.close());
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+  });
+</script>
+
+<style>
+  .gallery-section {
+    padding: 6rem 6vw;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.08), transparent 45%),
+      var(--negro);
+    border-top: 1px solid var(--borde);
+  }
+
+  /* Filtros */
+  .gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    margin-bottom: 3rem;
+  }
+
+  .filter-btn {
+    padding: 0.6rem 1.35rem;
+    border-radius: 999px;
+    border: 1px solid var(--borde);
+    background: rgba(15, 23, 42, 0.7);
+    color: var(--texto-suave);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--celeste);
+    color: var(--blanco);
+  }
+
+  .filter-btn.is-active {
+    background: var(--celeste);
+    color: var(--negro);
+    border-color: var(--celeste);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+  }
+
+  /* Grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.8rem;
+    list-style: none;
+  }
+
+  .gallery-item[hidden] {
+    display: none;
+  }
+
+  /* Tarjeta Futurista HUD */
+  .hud-card {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background: var(--negro-suave);
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* Esquinas técnicas futuristas */
+  .hud-card::before,
+  .hud-card::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    z-index: 4;
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .hud-card::before {
+    top: 10px;
+    left: 10px;
+    border-top: 2px solid var(--celeste);
+    border-left: 2px solid var(--celeste);
+  }
+
+  .hud-card::after {
+    bottom: 10px;
+    right: 10px;
+    border-bottom: 2px solid var(--verde);
+    border-right: 2px solid var(--verde);
+  }
+
+  .hud-card:hover {
+    border-color: var(--celeste);
+    box-shadow: 0 20px 50px rgba(56, 189, 248, 0.18);
+  }
+
+  .hud-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65) contrast(1.1);
+    transition: transform 0.5s ease, filter 0.3s ease;
+  }
+
+  .hud-card:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.85) contrast(1.15);
+  }
+
+  .hud-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 11, 20, 0.55) 0%,
+      rgba(7, 11, 20, 0.15) 45%,
+      rgba(7, 11, 20, 0.92) 100%
+    );
+  }
+
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hud-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    color: var(--verde);
+    background: rgba(7, 11, 20, 0.75);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  .hud-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--celeste);
+    background: rgba(10, 31, 92, 0.75);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .hud-bottom h3 {
+    font-size: 1.2rem;
+    color: var(--blanco);
+  }
+
+  .hud-bottom p {
+    font-size: 0.86rem;
+    color: var(--texto-suave);
+    margin: 0.2rem 0 0.8rem;
+  }
+
+  .hud-expand {
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: rgba(56, 189, 248, 0.15);
+    backdrop-filter: blur(8px);
+    color: var(--blanco);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hud-expand:hover {
+    background: var(--celeste);
+    color: var(--negro);
+  }
+
+  /* Modal nativo <dialog> */
+  .blueprint-modal {
+    margin: auto;
+    width: min(880px, 92vw);
+    border: 1px solid var(--celeste);
+    border-radius: 20px;
+    background: rgba(7, 11, 20, 0.92);
+    backdrop-filter: blur(16px);
+    color: var(--blanco);
+    padding: 0;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+  }
+
+  .blueprint-modal::backdrop {
+    background: rgba(7, 11, 20, 0.8);
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-frame {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .modal-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--borde);
+    background: var(--negro-suave);
+    color: var(--blanco);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .modal-close:hover {
+    border-color: var(--celeste);
+    color: var(--celeste);
+  }
+
+  .modal-body img {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+  }
+
+  .modal-body figcaption {
+    margin-top: 1rem;
+  }
+
+  .modal-body p {
+    color: var(--texto-suave);
+  }
+</style>

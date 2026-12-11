@@ -1,0 +1,121 @@
+---
+const projects = [
+  {
+    type: "Residential · New Construction",
+    title: "Modern Single-Family Residence",
+    summary: "Architectural floor plans, structural layout, and complete MEP documentation.",
+  },
+  {
+    type: "Commercial · Restaurant",
+    title: "Commercial Restaurant Build-Out",
+    summary: "Commercial kitchen layout, ventilation, ADA accessibility, and city permit sets.",
+  },
+  {
+    type: "Civil · Mitigation & Profile",
+    title: "Warehouse & Site Drainage",
+    summary: "Civil grading, elevation profiles, and mitigation plans for commercial facilities.",
+  },
+];
+---
+
+<section class="projects-section" id="projects" aria-labelledby="projects-title">
+  <header class="section-heading">
+    <p class="eyebrow">Experience</p>
+    <h2 id="projects-title">Project Types We Deliver</h2>
+  </header>
+
+  <ul class="projects-grid">
+    {
+      projects.map((project) => (
+        <li>
+          <figure class="project-card" data-tilt>
+            <aside class="blueprint-preview" aria-hidden="true">
+              <span>{project.type}</span>
+            </aside>
+            <figcaption>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .projects-section {
+    padding: 6rem 6vw;
+    background: var(--negro);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .project-card {
+    height: 100%;
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--negro-suave);
+    border: 1px solid var(--borde);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease-out, border-color 0.2s ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--verde);
+  }
+
+  .blueprint-preview {
+    min-height: 170px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-end;
+    background:
+      linear-gradient(135deg, rgba(10, 31, 92, 0.92), rgba(7, 11, 20, 0.88)),
+      repeating-linear-gradient(
+        0deg,
+        rgba(56, 189, 248, 0.14) 0 1px,
+        transparent 1px 28px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(56, 189, 248, 0.14) 0 1px,
+        transparent 1px 28px
+      );
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .blueprint-preview span {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(7, 11, 20, 0.85);
+    border: 1px solid var(--celeste);
+    color: var(--celeste);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .project-card figcaption {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .project-card p {
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+  }
+</style>

@@ -1,0 +1,81 @@
+<header class="site-header">
+  <a href="#home" class="brand" aria-label="Rivera Design Home">
+    <img src="/images/logo-rivera.png" alt="Rivera Design Logo" width="44" height="44" />
+    <strong>RIVERA <em>DESIGN</em></strong>
+  </a>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact" class="nav-cta">Request a Quote</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6vw;
+    background: rgba(7, 11, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand img {
+    background: var(--blanco);
+    padding: 4px;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+
+  .brand em {
+    font-style: normal;
+    color: var(--celeste);
+  }
+
+  .site-header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .site-header nav a {
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .site-header nav a:hover {
+    color: var(--celeste);
+  }
+
+  .nav-cta {
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: var(--verde);
+    color: var(--negro);
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .site-header nav ul {
+      gap: 0.9rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>

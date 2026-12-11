@@ -1,0 +1,146 @@
+<section class="contact-section" id="contact" aria-labelledby="contact-title">
+  <article class="contact-info">
+    <p class="eyebrow">Direct Contact</p>
+    <h2 id="contact-title">Let's Talk About Your Project</h2>
+    <p>
+      Share the details of your property, remodel, or commercial space and get
+      direct guidance on plans and permit requirements.
+    </p>
+
+    <address class="contact-details">
+      <a href="tel:+14095995430">
+        <strong>Cell:</strong> (409) 599-5430
+      </a>
+      <a href="mailto:riveradesigndba@gmail.com">
+        <strong>Email:</strong> riveradesigndba@gmail.com
+      </a>
+      <p><strong>Designer:</strong> Juan Manuel Rivera</p>
+    </address>
+
+    <a href="tel:+14095995430" class="btn btn-verde">Call Now</a>
+  </article>
+
+  <form
+    class="contact-form"
+    action="mailto:riveradesigndba@gmail.com"
+    method="post"
+    enctype="text/plain"
+  >
+    <fieldset>
+      <legend>Request a Quote</legend>
+
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" required placeholder="Your name" />
+
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" required placeholder="you@email.com" />
+
+      <label for="project-type">Project Type</label>
+      <select id="project-type" name="project-type">
+        <option value="Residential">Residential Plans (New / Remodel / Addition)</option>
+        <option value="Commercial">Commercial Plans (Office / Warehouse / Restaurant)</option>
+        <option value="Civil-MEP">Mitigation / Profile / Civil / MEP</option>
+      </select>
+
+      <label for="message">Project Details</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        required
+        placeholder="Tell us about your location, approximate square footage, and permit needs..."
+      ></textarea>
+
+      <button type="submit" class="btn btn-celeste">Send Request</button>
+    </fieldset>
+  </form>
+</section>
+
+<style>
+  .contact-section {
+    padding: 6rem 6vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    background: var(--negro);
+    border-top: 1px solid var(--borde);
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .contact-info h2 {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .contact-info > p {
+    color: var(--texto-suave);
+  }
+
+  .contact-details {
+    width: 100%;
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    background: var(--negro-suave);
+    border-left: 4px solid var(--celeste);
+  }
+
+  .contact-details a:hover {
+    color: var(--celeste);
+  }
+
+  .contact-form fieldset {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+    background: var(--negro-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .contact-form legend {
+    padding: 0 0.75rem;
+    color: var(--celeste);
+    font-weight: 700;
+  }
+
+  .contact-form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--negro);
+    color: var(--blanco);
+    font: inherit;
+  }
+
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    outline: 2px solid var(--celeste);
+    border-color: transparent;
+  }
+
+  @media (max-width: 900px) {
+    .contact-section {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,103 @@
+:root {
+  --azul: #0a1f5c;
+  --azul-medio: #133185;
+  --celeste: #38bdf8;
+  --verde: #10b981;
+  --blanco: #ffffff;
+  --negro: #070b14;
+  --negro-suave: #0f172a;
+  --texto-suave: #cbd5e1;
+  --borde: rgba(56, 189, 248, 0.22);
+  --radio: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Botones reutilizables */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.7rem;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-celeste {
+  background: var(--celeste);
+  color: var(--negro);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.28);
+}
+
+.btn-verde {
+  background: var(--verde);
+  color: var(--negro);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+}
+
+.btn-outline {
+  border-color: var(--blanco);
+  color: var(--blanco);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Encabezados de sección */
+.eyebrow {
+  color: var(--verde);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.5rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  margin-top: 0.4rem;
+  line-height: 1.15;
+}
