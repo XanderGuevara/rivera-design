@@ -4,16 +4,47 @@
     <strong>RIVERA <em>DESIGN</em></strong>
   </a>
 
-  <nav aria-label="Main navigation">
+  <button
+    type="button"
+    class="menu-toggle"
+    id="menu-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="main-nav"
+  >
+    ☰
+  </button>
+
+  <nav id="main-nav" class="site-nav" aria-label="Main navigation">
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact" class="nav-cta">Request a Quote</a></li>
       <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact" class="nav-cta">Request a Quote</a></li>
     </ul>
   </nav>
 </header>
+
+<script>
+  const toggleBtn = document.getElementById("menu-toggle");
+  const nav = document.getElementById("main-nav");
+
+  toggleBtn?.addEventListener("click", () => {
+    const isOpen = nav?.classList.toggle("is-open");
+    toggleBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    toggleBtn.textContent = isOpen ? "✕" : "☰";
+  });
+
+  // Cierra el menú automáticamente al tocar cualquier enlace
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      toggleBtn?.setAttribute("aria-expanded", "false");
+      if (toggleBtn) toggleBtn.textContent = "☰";
+    });
+  });
+</script>
 
 <style>
   .site-header {
@@ -23,9 +54,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 6vw;
-    background: rgba(7, 11, 20, 0.85);
+    padding: 0.9rem 6vw;
+    background: rgba(7, 11, 20, 0.88);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--borde);
   }
 
@@ -34,6 +66,7 @@
     align-items: center;
     gap: 0.75rem;
     letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 
   .brand img {
@@ -41,6 +74,7 @@
     padding: 4px;
     border-radius: 8px;
     object-fit: contain;
+    flex-shrink: 0;
   }
 
   .brand em {
@@ -48,23 +82,37 @@
     color: var(--celeste);
   }
 
-  .site-header nav ul {
+  .menu-toggle {
+    display: none;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--borde);
+    color: var(--blanco);
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 0.45rem 0.75rem;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .site-nav ul {
     display: flex;
     align-items: center;
     gap: 1.5rem;
     list-style: none;
   }
 
-  .site-header nav a {
+  .site-nav a {
     font-weight: 500;
+    white-space: nowrap;
     transition: color 0.2s ease;
   }
 
-  .site-header nav a:hover {
+  .site-nav a:hover {
     color: var(--celeste);
   }
 
   .nav-cta {
+    display: inline-block;
     padding: 0.55rem 1.15rem;
     border-radius: 999px;
     background: var(--verde);
@@ -72,10 +120,53 @@
     font-weight: 700;
   }
 
-  @media (max-width: 768px) {
-    .site-header nav ul {
-      gap: 0.9rem;
-      font-size: 0.9rem;
+  .nav-cta:hover {
+    color: var(--negro);
+    filter: brightness(1.08);
+  }
+
+  /* Menú responsive para teléfono y tablet */
+  @media (max-width: 860px) {
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 6vw 2rem;
+      background: rgba(7, 11, 20, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--borde);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .site-nav.is-open {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.65rem 0.5rem;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .nav-cta {
+      margin-top: 0.5rem;
+      padding: 0.8rem 1.25rem;
     }
   }
 </style>
